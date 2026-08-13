@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fabiano Reis Imóveis | Compra, Venda e Aluguel — CRECI-RJ 93.426</title>
+  <meta name="description" content="Fabiano Reis de Araújo, corretor imobiliário CRECI-RJ 93.426. Imóveis para compra, venda e aluguel com atendimento personalizado.">
+  <meta name="keywords" content="imobiliária, corretor de imóveis, CRECI-RJ, compra de imóvel, venda de imóvel, aluguel">
+  <meta name="author" content="Fabiano Reis de Araújo">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f2f3d">
+  <link rel="canonical" href="https://imobiliaria-fabiano-oficial.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fabiano Reis Imóveis">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://imobiliaria-fabiano-oficial.vercel.app/">
+  <meta property="og:title" content="Fabiano Reis Imóveis | Compra, Venda e Aluguel">
+  <meta property="og:description" content="Corretor imobiliário CRECI-RJ 93.426. Atendimento personalizado para compra, venda e aluguel de imóveis.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fabiano Reis Imóveis | Compra, Venda e Aluguel">
+  <meta name="twitter:description" content="Corretor imobiliário CRECI-RJ 93.426. Atendimento personalizado para compra, venda e aluguel de imóveis.">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="premium.css">
+</head>
+<body class="fr-page">
+  <a class="skip-link" href="#imoveis">Ir para os imóveis</a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+       <span>Fabiano Reis Imóveis</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#imoveis">Imóveis</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li id="nav-admin"><a href="#" onclick="mostrarLogin(); return false;">🔒 Área do Corretor</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="inicio" class="fr-hero">
+    <img src="/uploads/imagens/banner-alto-padrao.png"
+         alt="Imóvel de alto padrão representando o portfólio de Fabiano Reis"
+         class="fr-hero__bg" fetchpriority="high" decoding="async"
+         onerror="this.onerror=null;this.src='/img/placeholder.svg';">
+    <div class="fr-container">
+      <span class="fr-hero__eyebrow">CRECI-RJ 93.426</span>
+      <h1>O imóvel certo, com acompanhamento de quem entende do assunto</h1>
+      <p>Compra, venda e locação com atendimento pessoal de Fabiano Reis. Cada imóvel do site é real, visitado e documentado — nada de anúncio genérico.</p>
+      <div class="fr-hero__ctas">
+        <a class="fr-btn fr-btn-gold" href="#imoveis">Ver imóveis disponíveis</a>
+        <a class="fr-btn fr-btn-whats" target="_blank" rel="noopener noreferrer"
+           href="https://wa.me/5521991822134?text=Ol%C3%A1%20Fabiano%2C%20vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.">Falar no WhatsApp</a>
+        <button type="button" class="fr-btn fr-btn-ghost" onclick="abrirFormularioInteresse()">Quero ser atendido</button>
+      </div>
+
+      <!-- BUSCA RÁPIDA -->
+      <form class="fr-search" id="buscaRapida" role="search" aria-label="Busca rápida de imóveis">
+        <div class="fr-search__grid">
+          <div class="fr-field">
+            <label for="searchOperacao">Operação</label>
+            <select id="searchOperacao" name="operacao">
+              <option value="">Todas</option>
+              <option value="venda">Venda</option>
+              <option value="aluguel">Aluguel</option>
+            </select>
+          </div>
+          <div class="fr-field">
+            <label for="searchTipo">Tipo</label>
+            <select id="searchTipo" name="tipo">
+              <option value="">Todos</option>
+              <option value="casa">Casa</option>
+              <option value="apartamento">Apartamento</option>
+              <option value="cobertura">Cobertura</option>
+              <option value="sobrado">Sobrado</option>
+              <option value="kitnet">Kitnet</option>
+              <option value="terreno">Terreno</option>
+              <option value="comercial">Comercial</option>
+              <option value="galpao">Galpão</option>
+              <option value="sitio">Sítio</option>
+              <option value="chacara">Chácara</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+          <div class="fr-field">
+            <label for="searchCidade">Cidade</label>
+            <input type="text" id="searchCidade" name="cidade" placeholder="Ex.: Rio de Janeiro" autocomplete="address-level2">
+          </div>
+          <div class="fr-field">
+            <label for="precoMax">Preço máximo</label>
+            <input type="number" id="precoMax" name="preco_max" min="0" step="1000" placeholder="R$">
+          </div>
+          <div class="fr-field" style="justify-content:flex-end;">
+            <button type="submit" class="fr-btn fr-btn-primary fr-btn-block">Buscar imóveis</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <!-- APRESENTAÇÃO DO CORRETOR -->
+  <section class="corretor-info">
+    <div class="container">
+      <div class="corretor-card">
+        <div class="corretor-foto">
+          <img src="/uploads/imagens/foto-corretor-v5.png" alt="Fabiano Reis de Araújo, corretor imobiliário" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/placeholder.svg';">
+        </div>
+        <div class="corretor-dados">
+          <h2>Fabiano Reis de Araújo</h2>
+          <p class="creci">🏆 CRECI-RJ 93.426</p>
+          <p class="descricao">"Não é sobre imóveis, é sobre pessoas. Ajudar você a realizar seu sonho é minha missão."</p>
+
+          <div class="horario">
+            <p><strong>📅 Horário de Atendimento:</strong> Segunda a Sábado, 8:00 - 16:00</p>
+            <p><strong>📍 Localização:</strong> Travessa Arlindo Carreiro, 451</p>
+          </div>
+
+          <div class="redes-sociais">
+            <a href="https://www.instagram.com/fabianoreiscorretor" target="_blank" rel="noopener noreferrer" class="rede-icon instagram">Instagram</a>
+            <a href="https://www.facebook.com/share/14n16MN3h15/" target="_blank" rel="noopener noreferrer" class="rede-icon facebook">Facebook</a>
+            <a href="https://wa.me/5521991822134" target="_blank" rel="noopener noreferrer" class="rede-icon whatsapp">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTROS AVANÇADOS -->
+  <section class="fr-filtros" aria-labelledby="titulo-filtros">
+    <div class="fr-container">
+      <h2 id="titulo-filtros" class="fr-h2">Encontre seu imóvel</h2>
+      <p class="fr-lead" style="margin:8px 0 18px;">Filtre pelo que realmente importa para você. Todos os resultados vêm da carteira real de imóveis.</p>
+      <form id="formFiltros">
+        <div class="fr-search__grid">
+          <div class="fr-field">
+            <label for="filtroBairro">Bairro</label>
+            <input type="text" id="filtroBairro" name="bairro" placeholder="Ex.: Copacabana">
+          </div>
+          <div class="fr-field">
+            <label for="filtroPrecoMin">Preço mínimo</label>
+            <input type="number" id="filtroPrecoMin" name="preco_min" min="0" step="1000" placeholder="R$">
+          </div>
+          <div class="fr-field">
+            <label for="filtroQuartos">Quartos (mín.)</label>
+            <select id="filtroQuartos" name="quartos">
+              <option value="">Indiferente</option>
+              <option value="1">1+</option><option value="2">2+</option>
+              <option value="3">3+</option><option value="4">4+</option>
+            </select>
+          </div>
+          <div class="fr-field">
+            <label for="filtroBanheiros">Banheiros (mín.)</label>
+            <select id="filtroBanheiros" name="banheiros">
+              <option value="">Indiferente</option>
+              <option value="1">1+</option><option value="2">2+</option><option value="3">3+</option>
+            </select>
+          </div>
+          <div class="fr-field">
+            <label for="filtroGaragem">Vagas (mín.)</label>
+            <select id="filtroGaragem" name="garagem">
+              <option value="">Indiferente</option>
+              <option value="1">1+</option><option value="2">2+</option><option value="3">3+</option>
+            </select>
+          </div>
+          <div class="fr-field">
+            <label for="filtroAreaMin">Área mínima (m²)</label>
+            <input type="number" id="filtroAreaMin" name="area_min" min="0" step="1" placeholder="m²">
+          </div>
+          <div class="fr-field">
+            <label for="filtroDestaque">Somente destaques</label>
+            <select id="filtroDestaque" name="destaque">
+              <option value="">Não</option>
+              <option value="1">Sim</option>
+            </select>
+          </div>
+        </div>
+        <div class="fr-filtros__acoes">
+          <button type="submit" class="fr-btn fr-btn-primary">Buscar</button>
+          <button type="button" class="fr-btn fr-btn-ghost" onclick="limparFiltros()">Limpar filtros</button>
+          <span class="fr-filtros__contador" id="contadorResultados" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- IMÓVEIS -->
+  <section id="imoveis" class="imoveis-section">
+    <div class="fr-container">
+      <h2 class="fr-h2">Imóveis em destaque</h2>
+      <p class="fr-lead" style="margin:8px 0 24px;">Fotos, valores e características cadastrados diretamente pelo corretor.</p>
+      <div id="imoveis-container" class="fr-grid">
+        <!-- Carregado por JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS (exibido apenas quando houver depoimentos reais cadastrados) -->
+  <section id="depoimentos" class="fr-filtros" hidden aria-labelledby="titulo-depoimentos">
+    <div class="fr-container">
+      <h2 id="titulo-depoimentos" class="fr-h2">O que dizem os clientes</h2>
+      <div id="depoimentos-container" class="fr-grid" style="margin-top:20px;"></div>
+    </div>
+  </section>
+
+  <!-- MODAL DE IMAGEM AMPLIADA -->
+  <div id="imagemModal" class="modal-imagem">
+    <button type="button" class="close-imagem" onclick="fecharImagemModal()" aria-label="Fechar imagem">&times;</button>
+    <img id="imagemAmpliada" src="" alt="Imagem ampliada do imóvel">
+    <div id="infoImagem" class="info-imagem"></div>
+  </div>
+
+  <!-- MODAL DE VÍDEO DO IMÓVEL -->
+  <div id="videoModal" class="modal-imagem video-modal">
+    <button type="button" class="close-imagem" onclick="fecharVideoModal()" aria-label="Fechar vídeo">&times;</button>
+    <div id="videoPlayerContainer" style="width:min(1000px,92vw);"></div>
+    <div id="infoVideo" class="info-imagem"></div>
+  </div>
+
+  <!-- MODAL DE INTERESSE -->
+  <div id="modalInteresse" class="fr-modal" role="dialog" aria-modal="true" aria-labelledby="tituloInteresse">
+    <div class="fr-modal__box">
+      <div class="fr-modal__head">
+        <div>
+          <h2 id="tituloInteresse" class="fr-h3">Tenho interesse</h2>
+          <p class="fr-lead" id="subtituloInteresse" style="font-size:.95rem;margin-top:4px;">Preencha os dados e Fabiano entra em contato.</p>
+        </div>
+        <button type="button" class="fr-modal__close" onclick="fecharFormularioInteresse()" aria-label="Fechar formulário">&times;</button>
+      </div>
+      <form id="formInteresse" novalidate>
+        <input type="hidden" id="interesseImovelId" name="imovel_id" value="">
+        <div class="fr-hp" aria-hidden="true">
+          <label for="interesseWebsite">Não preencha</label>
+          <input type="text" id="interesseWebsite" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="fr-form-grid">
+          <div class="fr-field">
+            <label for="interesseNome">Nome *</label>
+            <input type="text" id="interesseNome" name="nome" autocomplete="name" required minlength="2" maxlength="120">
+            <span class="fr-error" id="erroInteresseNome"></span>
+          </div>
+          <div class="fr-field">
+            <label for="interesseEmail">E-mail *</label>
+            <input type="email" id="interesseEmail" name="email" autocomplete="email" required maxlength="160">
+            <span class="fr-error" id="erroInteresseEmail"></span>
+          </div>
+          <div class="fr-field">
+            <label for="interesseTelefone">Telefone *</label>
+            <input type="tel" id="interesseTelefone" name="telefone" autocomplete="tel" required>
+            <span class="fr-error" id="erroInteresseTelefone"></span>
+          </div>
+          <div class="fr-field">
+            <label for="interesseWhatsapp">WhatsApp</label>
+            <input type="tel" id="interesseWhatsapp" name="whatsapp">
+            <span class="fr-error" id="erroInteresseWhatsapp"></span>
+          </div>
+          <div class="fr-field">
+            <label for="interesseTipo">Tipo de interesse *</label>
+            <select id="interesseTipo" name="tipo_interesse" required>
+              <option value="comprar">Comprar</option>
+              <option value="alugar">Alugar</option>
+              <option value="vender">Vender</option>
+              <option value="avaliar">Avaliar imóvel</option>
+              <option value="outro">Outro</option>
+            </select>
+            <span class="fr-error" id="erroInteresseTipo"></span>
+          </div>
+          <div class="fr-field">
+            <label for="interesseOrcamento">Orçamento estimado</label>
+            <select id="interesseOrcamento" name="orcamento">
+              <option value="">Prefiro não informar</option>
+              <option value="ate-200k">Até R$ 200 mil</option>
+              <option value="200k-400k">R$ 200 mil a R$ 400 mil</option>
+              <option value="400k-700k">R$ 400 mil a R$ 700 mil</option>
+              <option value="700k-1m">R$ 700 mil a R$ 1 milhão</option>
+              <option value="acima-1m">Acima de R$ 1 milhão</option>
+              <option value="aluguel">Interesse em locação</option>
+            </select>
+          </div>
+          <div class="fr-field fr-span-2">
+            <label for="interesseMensagem">Mensagem *</label>
+            <textarea id="interesseMensagem" name="mensagem" required minlength="5" maxlength="2000"></textarea>
+            <span class="fr-error" id="erroInteresseMensagem"></span>
+          </div>
+        </div>
+        <button type="submit" class="fr-btn fr-btn-primary fr-btn-block" style="margin-top:18px;" id="btnEnviarInteresse">Enviar mensagem</button>
+        <p id="msgInteresse" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONTATO -->
+  <section id="contato" class="contato-section">
+    <div class="fr-container">
+      <h2 class="fr-h2">Entre em contato</h2>
+      <p class="fr-lead" style="margin:8px 0 20px;">Resposta em horário comercial: segunda a sábado, 8h às 16h.</p>
+      <form id="formContato" class="form-contato" novalidate>
+        <div class="fr-hp" aria-hidden="true">
+          <label for="websiteContato">Não preencha</label>
+          <input type="text" id="websiteContato" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="fr-form-grid">
+          <div class="fr-field">
+            <label for="nomeLead">Nome *</label>
+            <input type="text" id="nomeLead" name="nome" autocomplete="name" required minlength="2" maxlength="120">
+            <span class="fr-error" id="erroNomeLead"></span>
+          </div>
+          <div class="fr-field">
+            <label for="emailLead">E-mail *</label>
+            <input type="email" id="emailLead" name="email" autocomplete="email" required maxlength="160">
+            <span class="fr-error" id="erroEmailLead"></span>
+          </div>
+          <div class="fr-field">
+            <label for="telefoneLead">Telefone *</label>
+            <input type="tel" id="telefoneLead" name="telefone" autocomplete="tel" required>
+            <span class="fr-error" id="erroTelefoneLead"></span>
+          </div>
+          <div class="fr-field">
+            <label for="whatsappLead">WhatsApp (opcional)</label>
+            <input type="tel" id="whatsappLead" name="whatsapp">
+            <span class="fr-error" id="erroWhatsappLead"></span>
+          </div>
+          <div class="fr-field fr-span-2">
+            <label for="mensagemLead">Mensagem *</label>
+            <textarea id="mensagemLead" name="mensagem" rows="5" required minlength="5" maxlength="2000"></textarea>
+            <span class="fr-error" id="erroMensagemLead"></span>
+          </div>
+        </div>
+        <button type="submit" class="fr-btn fr-btn-primary" style="margin-top:16px;" id="btnEnviarContato">Enviar mensagem</button>
+      </form>
+      <p id="msgContato" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="sobre-section">
+    <div class="container">
+      <h2>Por que escolher Fabiano Reis?</h2>
+      <div class="beneficios">
+        <div class="beneficio">
+          <h3>🎯 Atuação</h3>
+          <p>Atendimento presencial na região da Travessa Arlindo Carreiro e imóveis cadastrados pessoalmente pelo corretor.</p>
+        </div>
+        <div class="beneficio">
+          <h3>💼 Registro profissional</h3>
+          <p>Corretor credenciado CRECI-RJ 93.426, com documentação e negociação conduzidas dentro da lei.</p>
+        </div>
+        <div class="beneficio">
+          <h3>🤝 Atendimento direto</h3>
+          <p>Você fala com o corretor responsável, sem intermediários e sem call center.</p>
+        </div>
+        <div class="beneficio">
+          <h3>📅 Disponibilidade</h3>
+          <p>Segunda a sábado, das 8h às 16h, por WhatsApp, telefone ou formulário do site.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL LOGIN -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <button type="button" class="close" onclick="fecharLogin()" aria-label="Fechar login">&times;</button>
+      <h2>🔒 Acesso do Corretor</h2>
+      <form id="formLogin">
+        <label class="sr-only" for="emailLogin">E-mail</label>
+        <input type="email" id="emailLogin" name="email" autocomplete="email" placeholder="Email" required>
+        <label class="sr-only" for="senhaLogin">Senha</label>
+        <input type="password" id="senhaLogin" name="senha" autocomplete="current-password" placeholder="Senha" required>
+        <button type="submit" class="btn-primary">Entrar</button>
+      </form>
+      <p style="margin-top:10px"><a href="/forgot-password.html" style="color:inherit">Esqueceu a senha?</a></p>
+      <p id="msgLogin"></p>
+    </div>
+  </div>
+
+  <!-- WHATSAPP FLUTUANTE -->
+  <a class="whatsapp-float"
+     href="https://wa.me/5521991822134?text=Ol%C3%A1%20Fabiano%2C%20vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."
+     target="_blank" rel="noopener noreferrer" aria-label="Falar com Fabiano pelo WhatsApp">
+    <span class="whatsapp-float-icon" aria-hidden="true">◉</span>
+    <span class="whatsapp-float-text">Fale no WhatsApp</span>
+  </a>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="ano-atual">2026</span> Fabiano Reis - Corretor Imobiliário. Todos os direitos reservados.</p>
+      <p>CRECI-RJ 93.426</p>
+      <nav class="fr-footer-links" aria-label="Links institucionais">
+        <a href="/privacidade">Política de Privacidade</a>
+        <a href="/termos">Termos de Uso</a>
+        <a href="/sitemap.xml">Sitemap</a>
+        <a href="#" onclick="mostrarLogin(); return false;">Área do Corretor</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "Fabiano Reis de Araújo",
+    "description": "Corretor imobiliário CRECI-RJ 93.426.",
+    "telephone": "+5521991822134",
+    "email": "fabianooficialcorretor@gmail.com",
+    "url": "https://imobiliaria-fabiano-oficial.vercel.app/",
+    "image": "https://imobiliaria-fabiano-oficial.vercel.app/uploads/imagens/foto-corretor-v5.png",
+    "address": { "@type": "PostalAddress", "streetAddress": "Travessa Arlindo Carreiro, 451", "addressRegion": "RJ", "addressCountry": "BR" },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      "opens": "08:00", "closes": "16:00"
+    }],
+    "openingHours": "Mo-Sa 08:00-16:00",
+    "sameAs": [
+      "https://www.instagram.com/fabianoreiscorretor",
+      "https://www.facebook.com/share/14n16MN3h15/"
+    ]
+  }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
